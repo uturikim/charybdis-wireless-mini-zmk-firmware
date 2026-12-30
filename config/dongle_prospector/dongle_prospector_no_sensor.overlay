@@ -1,3 +1,4 @@
+#include <zephyr/dt-bindings/display/panel.h>
 &i2c1 {
     status = "disabled";
 };
