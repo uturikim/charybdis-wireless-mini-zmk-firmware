@@ -5,3 +5,18 @@
 &apds9960 {
     status = "disabled";
 };
+&spi1 {
+    ili9341@0 {
+        gamset = [01];
+        frmctr1 = [00 1b];
+        disctrl = [0a 82 27];
+        pwctr1 = [23];
+        pwctr2 = [10];
+        vmctr1 = [3e 28];
+        vmctr2 = [86];
+        pwctra = [39 2c 00 34 02];
+        pwctrb = [00 c1 30];
+        pgamctrl = [0f 31 2b 0c 0e 08 4e f1 37 07 10 03 0e 09 00];
+        ngamctrl = [00 0e 14 03 11 07 31 c1 48 08 0f 0c 31 36 0f];
+    };
+};
