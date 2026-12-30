@@ -1,4 +1,5 @@
 #include <zephyr/dt-bindings/display/panel.h>
+
 &i2c1 {
     status = "disabled";
 };
@@ -6,17 +7,26 @@
 &apds9960 {
     status = "disabled";
 };
-&spi1 { // 또는 현재 사용 중인 spi 노드 이름
-    ili9341@0 {
+
+&spi1 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+
+    /* 혹시 기존 prospector_adapter 오버레이에 st7789v가 있다면 비활성화 */
+    st7789v@0 {
+        status = "disabled";
+    };
+
+    ili9341: ili9341@0 {
         compatible = "ilitek,ili9341";
+        status = "okay";
         reg = <0>;
-        /* 기존에 설정하신 width, height, spi-max-frequency 등은 그대로 유지하세요 */
+        spi-max-frequency = <16000000>;
         width = <240>;
         height = <320>;
         pixel-format = <PANEL_PIXEL_FORMAT_RGB_565>;
         rotation = <0>;
 
-        /* === 여기부터 추가 (gamset 오류 해결용 필수/표준 레지스터) === */
         gamset = [01];
         pwctrla = [39 2c 00 34 02];
         pwctrlb = [00 c1 30];
@@ -34,5 +44,11 @@
         disctrl = [08 82 27];
         pgamctrl = [0f 31 2b 0c 0e 08 4e f1 37 07 10 03 0e 09 00];
         ngamctrl = [00 0e 14 03 11 07 31 c1 48 08 0f 0c 31 36 0f];
+    };
+};
+
+/ {
+    chosen {
+        zephyr,display = &ili9341;
     };
 };
