@@ -12,11 +12,6 @@
     compatible = "nordic,nrf-spim";
     status = "okay";
 
-    /* 혹시 기존 prospector_adapter 오버레이에 st7789v가 있다면 비활성화 */
-    st7789v@0 {
-        status = "disabled";
-    };
-
     ili9341: ili9341@0 {
         compatible = "ilitek,ili9341";
         status = "okay";
